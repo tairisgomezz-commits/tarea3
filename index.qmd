@@ -5,6 +5,11 @@ editor: visual
 execute: 
   echo: false
 ---
+# Conjunto de datos: "Global_movies_dataset1950_2026
+# Fuente:https://www.kaggle.com/datasets/suhanigupta04/global-movies-dataset-19502026?resource=download
+# Descripción: películas sintéticas modeladas a partir de los conjuntos de datos que cubren calificaciones, géneros, directores, reparto, duración, país, idioma, presupuesto, ingresos, popularidad, premios y plataformas de streaming.
+# Filas:10| Columnas: 2
+---
 
 ```{r}
 #| warning: true
