@@ -1,0 +1,113 @@
+---
+title: "index.qmd"
+format: html
+editor: visual
+execute: 
+  echo: false
+---
+
+```{r}
+#| warning: true
+#| echo: false
+#| message: false
+library(tidyverse)
+library(DT)
+library(plotly)
+```
+
+```{r}
+#| warning: true
+#| echo: false
+#| message: false
+
+#cARGA DE DATOS
+datos <- read.csv("global_movies_dataset_1950_2026.csv")
+
+# carga de filas y columnas 
+dim(datos)
+# ver nombres de columnas 
+names(datos)
+```
+
+Tabla interactiva
+
+```{r}
+#| warning: true
+#| echo: false
+#| message: false
+datatable(
+  datos[, c("movie_id", "title", "release_year", "decade", "runtime_min", "genre")], 
+  options = list(pageLength = 10), 
+  caption = "tabla interactiva dataset rated movies"
+)
+
+```
+
+Gráfico 1: cantidad de contenido por decada
+
+```{r}
+#| warning: true
+#| echo: false
+#| message: false
+grafico1 <- ggplot(datos, aes(x = decade, fill = decade)) + 
+  geom_bar(fill = "red") + 
+  labs(
+    title = "cantidad de contenido por decada", 
+    x = "decada", 
+    y = "cantidad"
+  )
+
+ggplotly(grafico1)
+```
+
+Grafico 2: Distribucion de años
+
+```{r}
+#| warning: true
+#| echo: false
+#| message: false
+grafico2 <- ggplot(datos, aes(x = release_year)) +
+  geom_histogram(
+    bins = 20,
+    fill = "green",
+    color = "blue"
+  ) +
+  labs(
+    title = "Distribucion de años",
+    x = "año",
+    y ="frecuencia"
+  )
+ggplotly(grafico2)
+```
+
+Operacion con dplyr
+
+```{r}
+#| warning: true
+#| echo: false
+#| message: false
+contenido_pais <- datos %>%
+  group_by(country) %>%
+  summarize(total = n()) %>%
+  arrange(desc(total))
+```
+
+Grafico 3: Contenido por pais
+
+```{r}
+#| warning: true
+#| echo: false
+#| message: false
+grafico3 <- ggplot(contenido_pais[1:10, ],
+                     aes(x = reorder(country, total),
+                        y = total,
+                         fill = total)) +
+  geom_col() +
+  labs(
+    title = "Top 15 paises con mas contenido",
+    x = "País",
+    y = "Cantidad"
+  ) +
+  coord_flip()
+ggplotly(grafico3)
+```
